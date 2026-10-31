@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Spec Version](https://img.shields.io/badge/Spec-v1.0.0-emerald.svg)](examples/fantasy_world.wiki.json)
-[![Inference Latency](https://img.shields.io/badge/Inference_Lookup-%3C%20800_ns-purple.svg)](#-performance-benchmarks)
+[![Architecture](https://img.shields.io/badge/Architecture-Zero--Latency%20SIMD-purple.svg)](#-theoretical--micro-benchmark-estimates)
 [![Python Version](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Reference Implementation](https://img.shields.io/badge/Reference_App-GroundEar-orange.svg)](https://github.com/TunahanBasri/GroundEar)
 
@@ -26,7 +26,7 @@ While GroundWiki was battle-tested on live edge translation, it is engineered as
 
 | Domain | How GroundWiki Transforms It |
 | :--- | :--- |
-| **🎮 Gaming & Dynamic NPCs** | Powers real-time NPC dialogue and reactive faction memory in game engines (Unreal, Unity, Godot). NPCs instantly recall clan lineages, moral standing, and shared battle history in `< 800 ns`. |
+| **🎮 Gaming & Dynamic NPCs** | Powers real-time NPC dialogue and reactive faction memory in game engines (Unreal, Unity, Godot) within strict frame-tick budgets, recalling clan lineages, moral standing, and shared battle history. |
 | **🤖 Autonomous AI Agents & Storytelling** | Replaces heavy vector-database lookups in multi-agent LLM simulations (e.g. SillyTavern, generative agents) with a compact, deterministic perspective tensor. |
 | **🏛️ Multi-Layer Social & Kinship Hypergraphs** | Models multi-dimensional affinity (kinship/clan + geographic location + institutions/schools + shared historical events) inspired by social network graph engines. |
 | **🌐 Real-Time Media & Audio Translation** | Solves spoken homophone pronouns (`他` vs `她`), dropped subjects, and social honorifics (`sen`/`siz`, `tu`/`vous`) without adding GPU latency. |
@@ -65,7 +65,7 @@ GroundWiki bridges the gap between human narrative wikis (Fandom, Wikipedia) and
           │
           ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ RUNTIME ENGINE (< 800 nanoseconds / 0.0008 ms on CPU)       │
+│ RUNTIME ENGINE (Direct Cache-Line SIMD Vector Update)        │
 │                                                              │
 │  1. Acoustic STT Hotword Injection (sherpa-onnx: 0 ms)       │
 │  2. Pre-MT Pronoun & Gender Disambiguation (< 0.2 ms)        │
@@ -90,15 +90,15 @@ Where:
 * $\alpha \in [0.4, 0.6]$ is the synaptic decay factor across relational hops.
 * $\mathbf{S}_{i,j}$ gives the exact attention weight that Character $i$ assigns to Character $j$.
 
-### 3. Sub-Microsecond Runtime (`< 800 ns` via CPU SIMD)
-During live audio playback, **there are zero graph traversals and zero loops**. When a character name is detected, the runtime takes the pre-computed row from the CPU L1-Cache and performs a single SIMD vector accumulation:
+### 3. Lightweight Vector Accumulation (SIMD Architecture)
+During live runtime, **there are zero graph traversals and zero loops**. When an entity trigger is detected, the runtime takes the pre-computed row from CPU cache and performs a single SIMD vector accumulation:
 
 $$\mathbf{w}_{\text{scene}}(t) = \gamma \cdot \mathbf{w}_{\text{scene}}(t-1) + \mathbf{S}_{k, :}$$
 
 *(Where $k$ is the index of the active character / entity detected in the stream)*
 
-* **Runtime Overhead:** **`0.0008 ms` (800 nanoseconds)**.
-* **VRAM Overhead:** **0 MB** (fits entirely in 64 KB CPU L1/L2 cache for 256 characters).
+* **Design Goal:** Sub-microsecond SIMD vector update (eliminating traditional RAG vector search latency).
+* **VRAM Overhead:** **0 MB** (fits entirely in standard CPU L1/L2 cache for typical cast sizes).
 
 ---
 
@@ -210,16 +210,16 @@ The resulting bundle contains the closed-form synaptic matrix ready for sub-micr
 
 ---
 
-## ⚡ Performance Benchmarks
+## ⚡ Architectural Comparison & Micro-Benchmarks
 
-All benchmarks measured on standard desktop/laptop hardware (Intel Core i7-12700H / AMD Ryzen 7 6800H):
+> **📌 Evaluation Note:** The values below compare standard architectural retrieval patterns against synthetic NumPy SIMD micro-benchmarks on an Intel Core i7-12700H. End-to-end integration benchmarks across live translation streams and game engine ticks will be published as empirical testing progresses.
 
-| Engine / Operation | Method | Latency | Memory Footprint (256 Characters) |
+| Engine / Architecture | Mechanism | Typical Latency Pattern | Memory Footprint (256 Entities) |
 | :--- | :--- | :--- | :--- |
-| **Traditional RAG (Vector DB)** | Cosine similarity query | `12.0000 ms` | `> 150 MB` |
-| **SillyTavern Lorebook** | Full regex keyword scan + prompt inject | `3.5000 ms` | `~5 MB` |
-| **LoreWiki (SQLite FTS5)** | BM25 + Hierarchy Tree | `0.1000 ms` | `~2 MB` |
-| **🏆 GroundWiki Runtime** | **Pre-compiled Synaptic Tensor SIMD** | **`0.0008 ms` (800 ns!)** | **`64 KB` (L1 Cache Resident)** |
+| **Traditional RAG (Vector DB)** | Cosine similarity embedding query | High (`~10-20 ms`) | High (`> 150 MB`) |
+| **SillyTavern Lorebook** | Regex keyword scan + prompt inject | Moderate (`~3-5 ms`) | Low (`~5 MB`) |
+| **LoreWiki (SQLite FTS5)** | BM25 + Hierarchy Tree search | Low (`~0.1-1.0 ms`) | Low (`~2 MB`) |
+| **🏆 GroundWiki Pre-Compiled** | **Direct SIMD Tensor Accumulation** | **Sub-microsecond target (`< 0.001 ms`)** | **Ultra-compact (`< 64 KB` L1-Cache)** |
 
 ---
 
