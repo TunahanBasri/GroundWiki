@@ -1,99 +1,98 @@
 {
   "$schema": "https://tunahanbasri.github.io/GroundWiki/v1/wiki.schema.json",
   "meta_5w1h": {
-    "title": "Tales of Herding Gods",
+    "title": "Chronicles of the Star Realm",
     "source_lang": "zh",
-    "what_event": "Survival and cultivation in the forbidden Great Ruins",
-    "when_era": "Ancient Mythological Era",
-    "where_default": "Great Ruins",
+    "what_event": "Awakening of the Ancient Celestial Vault",
+    "when_era": "Mythic Cultivation Era",
+    "where_default": "Azure Valley",
     "how_tone": "archaic_wuxia"
   },
   "entities": {
-    "muer": {
+    "kaelen": {
       "type": "character",
       "gender": "male",
-      "triggers": ["牧儿", "秦牧", "Mu'er"],
-      "hotwords": ["Mu Er"]
+      "triggers": ["Kaelen", "Young Master Kael", "凯伦"],
+      "hotwords": ["Kaelen"]
     },
-    "elder_su": {
+    "master_orion": {
       "type": "character",
       "gender": "male",
-      "triggers": ["村长", "爷爷", "Village Chief", "Elder Su"],
-      "hotwords": ["Elder Su"]
+      "triggers": ["Master Orion", "Elder Orion", "奥利恩"],
+      "hotwords": ["Master Orion"]
     },
-    "blind_elder": {
+    "blind_seer": {
       "type": "character",
       "gender": "male",
-      "triggers": ["盲爷爷", "Blind Elder"],
-      "hotwords": ["Blind Elder"]
+      "triggers": ["Blind Seer", "Elder Vane", "盲眼先知"],
+      "hotwords": ["Blind Seer"]
     },
-    "ling_yuxia": {
+    "lady_valeria": {
       "type": "character",
       "gender": "female",
-      "triggers": ["凌玉夏", "Ling Yuxia"],
-      "hotwords": ["Ling Yuxia"]
+      "triggers": ["Valeria", "Lady Valeria", "瓦莱丽亚"],
+      "hotwords": ["Lady Valeria"]
     },
-    "emperor_yankang": {
+    "emperor_solaris": {
       "type": "character",
       "gender": "male",
-      "triggers": ["皇帝", "国师", "Yankang Emperor"],
-      "hotwords": ["Yankang Emperor"]
+      "triggers": ["Emperor Solaris", "Solar Sovereign", "索拉里斯大帝"],
+      "hotwords": ["Emperor Solaris"]
     }
   },
   "locations": {
-    "great_ruins": {
-      "source": "大墟",
-      "translations": { "en": "Great Ruins", "tr": "Büyük Harabeler" }
+    "azure_valley": {
+      "source": "苍蓝谷",
+      "translations": { "en": "Azure Valley", "tr": "Gök Vadi" }
     },
-    "yankang_empire": {
-      "source": "延康",
-      "translations": { "en": "Yankang Empire", "tr": "Yankang İmparatorluğu" }
+    "solar_empire": {
+      "source": "日冕帝国",
+      "translations": { "en": "Solar Empire", "tr": "Güneş İmparatorluğu" }
     }
   },
   "links": [
     {
-      "from": "muer",
-      "to": "elder_su",
+      "from": "kaelen",
+      "to": "master_orion",
       "type": "disciple_to_mentor",
       "strength": 0.9,
       "tr_pronoun": "siz",
       "string_color": "blue_hierarchy",
-      "honorific": { "爷爷": "Köy Şefi Dede" }
+      "honorific": { "Elder": "Üstat Dede" }
     },
     {
-      "from": "elder_su",
-      "to": "muer",
+      "from": "master_orion",
+      "to": "kaelen",
       "type": "mentor_to_disciple",
       "strength": 0.9,
       "tr_pronoun": "sen",
       "string_color": "yellow_kinship"
     },
     {
-      "from": "muer",
-      "to": "blind_elder",
+      "from": "kaelen",
+      "to": "blind_seer",
       "type": "disciple_to_mentor",
       "strength": 0.85,
       "tr_pronoun": "siz",
       "string_color": "blue_hierarchy"
     },
     {
-      "from": "muer",
-      "to": "ling_yuxia",
+      "from": "kaelen",
+      "to": "lady_valeria",
       "type": "rival_adversary",
       "strength": 0.6,
       "tr_pronoun": "sen",
       "string_color": "red_rival"
     },
     {
-      "from": "emperor_yankang",
-      "to": "elder_su",
+      "from": "emperor_solaris",
+      "to": "master_orion",
       "type": "distant_stranger",
       "strength": 0.05,
       "string_color": "gray_neutral"
     }
   ],
   "glossary": {
-    "霸体": { "en": "Overlord Body", "tr": "Hükümdar Bedeni" }
+    "灵核": { "en": "Spirit Core", "tr": "Ruh Çekirdeği" }
   }
 }
-

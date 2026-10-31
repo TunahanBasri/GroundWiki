@@ -107,13 +107,13 @@ $$\mathbf{w}_{\text{scene}}(t) = \gamma \cdot \mathbf{w}_{\text{scene}}(t-1) + \
 <div align="center">
 
 ```
-             📌 CASE FILE: 5W1H (Great Ruins / Ancient Cultivation Era)
+             📌 CASE FILE: 5W1H (Azure Valley / Ancient Mythic Era)
                                      │
            ┌─────────────────────────┴─────────────────────────┐
            ▼                                                   ▼
  ┌───────────────────┐       🔵 Blue String (Respect)       ┌───────────────────┐
  │ 🌟 PROTAGONIST    │ ───────────────────────────────────► │ 👤 MENTOR         │
- │ • Name: Mu'er     │   • Formality: "Siz" / High Honor    │ • Name: Elder Su  │
+ │ • Name: Kaelen    │   • Formality: "Siz" / High Honor    │ • Name: Orion     │
  │ • Gender: Male    │ ◄─────────────────────────────────── │ • Gender: Male    │
  └─────────┬─────────┘       🟡 Yellow String (Kinship)     └───────────────────┘
            │                 • Formality: "Sen" / Gentle
@@ -122,7 +122,7 @@ $$\mathbf{w}_{\text{scene}}(t) = \gamma \cdot \mathbf{w}_{\text{scene}}(t-1) + \
            ▼
  ┌───────────────────┐
  │ 👤 RIVAL          │
- │ • Ling Yuxia      │
+ │ • Lady Valeria    │
  │ • Gender: Female  │
  └───────────────────┘
 ```
@@ -147,36 +147,36 @@ Wiki contributors and community fans only fill in natural character data and rel
 {
   "$schema": "https://tunahanbasri.github.io/GroundWiki/v1/wiki.schema.json",
   "meta_5w1h": {
-    "title": "Tales of Herding Gods",
+    "title": "Chronicles of the Star Realm",
     "source_lang": "zh",
-    "what_event": "Survival in the Great Ruins",
-    "when_era": "Ancient Mythological Era",
-    "where_default": "Great Ruins",
+    "what_event": "Awakening of the Ancient Celestial Vault",
+    "when_era": "Mythic Cultivation Era",
+    "where_default": "Azure Valley",
     "how_tone": "archaic_wuxia"
   },
   "entities": {
-    "muer": {
+    "kaelen": {
       "type": "character",
       "gender": "male",
-      "triggers": ["牧儿", "秦牧", "Mu'er"],
-      "hotwords": ["Mu Er"]
+      "triggers": ["Kaelen", "Young Master Kael", "凯伦"],
+      "hotwords": ["Kaelen"]
     },
-    "elder_su": {
+    "master_orion": {
       "type": "character",
       "gender": "male",
-      "triggers": ["村长", "爷爷", "Elder Su"],
-      "hotwords": ["Elder Su"]
+      "triggers": ["Master Orion", "Elder Orion", "奥利恩"],
+      "hotwords": ["Master Orion"]
     }
   },
   "links": [
     {
-      "from": "muer",
-      "to": "elder_su",
+      "from": "kaelen",
+      "to": "master_orion",
       "type": "disciple_to_mentor",
       "strength": 0.9,
       "tr_pronoun": "siz",
       "string_color": "blue_hierarchy",
-      "honorific": { "爷爷": "Köy Şefi Dede" }
+      "honorific": { "Elder": "Üstat Dede" }
     }
   ]
 }
@@ -196,14 +196,14 @@ The resulting bundle contains the closed-form synaptic matrix ready for sub-micr
 {
   "$schema": "https://tunahanbasri.github.io/GroundWiki/v1/compiled.schema.json",
   "version": "1.0.0",
-  "entity_index": ["muer", "elder_su", "ling_yuxia"],
+  "entity_index": ["kaelen", "master_orion", "lady_valeria"],
   "synaptic_matrix_f16": [
     [1.000, 0.865, 0.584],
     [0.865, 1.000, 0.220],
     [0.584, 0.220, 1.000]
   ],
   "relational_rules": {
-    "0->1": { "tr_pronoun": "siz", "honorific": { "爷爷": "Köy Şefi Dede" } }
+    "0->1": { "tr_pronoun": "siz", "honorific": { "Elder": "Üstat Dede" } }
   }
 }
 ```
