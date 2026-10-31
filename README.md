@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**The Open 5W1H Story Context & Character Relationship Graph Standard for Neural Translation, Pronoun Resolution, and Media AI**
+**The Open 5W1H Context Graph Standard for Narrative AI, Games, Dynamic Worlds, and Zero-Latency Translation**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Spec Version](https://img.shields.io/badge/Spec-v1.0.0-emerald.svg)](examples/fantasy_world.wiki.json)
@@ -17,6 +17,19 @@
 [Quickstart](#-quickstart)
 
 </div>
+
+---
+
+## 🎯 A Universal Open Standard: Beyond Subtitles
+
+While GroundWiki was battle-tested on live edge translation, it is engineered as an **open, domain-agnostic 5W1H knowledge tensor standard** for any system requiring sub-microsecond narrative awareness:
+
+| Domain | How GroundWiki Transforms It |
+| :--- | :--- |
+| **🎮 Gaming & Dynamic NPCs** | Powers real-time NPC dialogue and reactive faction memory in game engines (Unreal, Unity, Godot). NPCs instantly recall clan lineages, moral standing, and shared battle history in `< 800 ns`. |
+| **🤖 Autonomous AI Agents & Storytelling** | Replaces heavy vector-database lookups in multi-agent LLM simulations (e.g. SillyTavern, generative agents) with a compact, deterministic perspective tensor. |
+| **🏛️ Multi-Layer Social & Kinship Hypergraphs** | Models multi-dimensional affinity (kinship/clan + geographic location + institutions/schools + shared historical events) inspired by social network graph engines. |
+| **🌐 Real-Time Media & Audio Translation** | Solves spoken homophone pronouns (`他` vs `她`), dropped subjects, and social honorifics (`sen`/`siz`, `tu`/`vous`) without adding GPU latency. |
 
 ---
 
@@ -80,7 +93,9 @@ Where:
 ### 3. Sub-Microsecond Runtime (`< 800 ns` via CPU SIMD)
 During live audio playback, **there are zero graph traversals and zero loops**. When a character name is detected, the runtime takes the pre-computed row from the CPU L1-Cache and performs a single SIMD vector accumulation:
 
-$$\mathbf{w}_{\text{scene}}(t) = \gamma \cdot \mathbf{w}_{\text{scene}}(t-1) + \mathbf{S}_{[\text{active\_char}]}$$
+$$\mathbf{w}_{\text{scene}}(t) = \gamma \cdot \mathbf{w}_{\text{scene}}(t-1) + \mathbf{S}_{k, :}$$
+
+*(Where $k$ is the index of the active character / entity detected in the stream)*
 
 * **Runtime Overhead:** **`0.0008 ms` (800 nanoseconds)**.
 * **VRAM Overhead:** **0 MB** (fits entirely in 64 KB CPU L1/L2 cache for 256 characters).
@@ -234,9 +249,9 @@ class GroundWikiEngine:
 
 ---
 
-## 🔗 Reference Implementation: GroundEar
+## 🔗 Flagship Reference Implementation: GroundEar
 
-GroundWiki is the official context backbone of [**GroundEar**](https://github.com/TunahanBasri/GroundEar) — a 100% offline, 4GB-VRAM-friendly real-time game & audio translator:
+Just as Anthropic's Claude serves as the flagship client for the Model Context Protocol (MCP), [**GroundEar**](https://github.com/TunahanBasri/GroundEar) serves as the official open-source reference implementation proving GroundWiki in production live edge audio translation:
 
 * **Speech-to-Text (sherpa-onnx):** Feeds `.gwiki` phonetic hotwords into `SenseVoice`, `Paraformer`, and `Parakeet-TDT` with zero VRAM consumption.
 * **CTranslate2 NMT:** Resolves ambiguous CJK homophone pronouns (`他` vs `她`) and target honorifics (`sen`/`siz`) *before* tokens enter `Meta NLLB-200` or `Google MADLAD-400`.
