@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groundwiki"
+version = "1.0.0"
+description = "Open 5W1H narrative context & character relationship graph specification and reference compiler."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Tunahan Basri" }
+]
+dependencies = [
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+gwiki = "gwiki:main"
+
+[tool.setuptools]
+package-dir = {"" = "reference"}
+py-modules = ["gwiki"]

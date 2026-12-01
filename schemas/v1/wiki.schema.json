@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TunahanBasri/GroundWiki/main/schemas/v1/wiki.schema.json",
+  "title": "GroundWiki Source Specification (v1.0.0)",
+  "description": "Human-readable 5W1H narrative context, character entity, and directed social relationship graph schema.",
+  "type": "object",
+  "required": [
+    "meta_5w1h",
+    "entities",
+    "links"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta_5w1h": {
+      "type": "object",
+      "required": [
+        "title",
+        "source_lang"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_lang": {
+          "type": "string",
+          "minLength": 2
+        },
+        "what_event": {
+          "type": "string"
+        },
+        "when_era": {
+          "type": "string"
+        },
+        "where_default": {
+          "type": "string"
+        },
+        "how_tone": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "entities": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "type",
+          "triggers"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "character",
+              "faction",
+              "deity",
+              "artifact",
+              "creature"
+            ]
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female",
+              "neutral",
+              "plural",
+              "unknown"
+            ]
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "hotwords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "locations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "source",
+          "translations"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "translations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "type",
+          "strength"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "string_color": {
+            "type": "string"
+          },
+          "tr_pronoun": {
+            "type": "string"
+          },
+          "fr_pronoun": {
+            "type": "string"
+          },
+          "de_pronoun": {
+            "type": "string"
+          },
+          "honorific": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "glossary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

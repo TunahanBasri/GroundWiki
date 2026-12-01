@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TunahanBasri/GroundWiki/main/schemas/v1/compiled.schema.json",
+  "title": "GroundWiki Compiled Synaptic Bundle (v1.0.0)",
+  "description": "Pre-compiled closed-form synaptic diffusion tensor and relational rule table for zero-latency runtime lookup.",
+  "type": "object",
+  "required": [
+    "version",
+    "alpha",
+    "meta",
+    "entity_index",
+    "entity_genders",
+    "triggers",
+    "synaptic_matrix_f16",
+    "relational_rules"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "alpha": {
+      "type": "number",
+      "minimum": 0.0,
+      "exclusiveMaximum": 1.0
+    },
+    "meta": {
+      "type": "object"
+    },
+    "entity_index": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entity_genders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "triggers": {
+      "type": "object",
+      "description": "Surface trigger token mapped to entity integer index.",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "synaptic_matrix_f16": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "hotwords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "locations": {
+      "type": "object"
+    },
+    "relational_rules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "glossary": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

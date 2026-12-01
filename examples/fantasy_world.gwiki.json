@@ -1,10 +1,13 @@
 {
-  "$schema": "https://tunahanbasri.github.io/GroundWiki/v1/compiled.schema.json",
+  "$schema": "../schemas/v1/compiled.schema.json",
   "version": "1.0.0",
+  "alpha": 0.5,
   "meta": {
     "title": "Chronicles of the Star Realm",
     "source_lang": "zh",
+    "event": "Awakening of the Ancient Celestial Vault",
     "era": "Mythic Cultivation Era",
+    "default_location": "Azure Valley",
     "tone": "archaic_wuxia"
   },
   "entity_index": [
@@ -14,12 +17,66 @@
     "lady_valeria",
     "emperor_solaris"
   ],
+  "entity_genders": [
+    "male",
+    "male",
+    "male",
+    "female",
+    "male"
+  ],
+  "triggers": {
+    "Kaelen": 0,
+    "Young Master Kael": 0,
+    "凯伦": 0,
+    "Master Orion": 1,
+    "Elder Orion": 1,
+    "奥利恩": 1,
+    "Blind Seer": 2,
+    "Elder Vane": 2,
+    "盲眼先知": 2,
+    "Valeria": 3,
+    "Lady Valeria": 3,
+    "瓦莱丽亚": 3,
+    "Emperor Solaris": 4,
+    "Solar Sovereign": 4,
+    "索拉里斯大帝": 4
+  },
   "synaptic_matrix_f16": [
-    [1.000, 0.865, 0.812, 0.584, 0.015],
-    [0.865, 1.000, 0.745, 0.220, 0.035],
-    [0.812, 0.745, 1.000, 0.180, 0.010],
-    [0.584, 0.220, 0.180, 1.000, 0.020],
-    [0.015, 0.035, 0.010, 0.020, 1.000]
+    [
+      1.0,
+      0.1915,
+      0.1809,
+      0.1277,
+      0.0
+    ],
+    [
+      0.45,
+      1.0,
+      0.0814,
+      0.0574,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0123,
+      0.0274,
+      0.0022,
+      0.0016,
+      1.0
+    ]
   ],
   "hotwords": [
     "Kaelen",
@@ -30,13 +87,55 @@
     "Azure Valley",
     "Solar Empire"
   ],
+  "locations": {
+    "azure_valley": {
+      "source": "苍蓝谷",
+      "translations": {
+        "en": "Azure Valley",
+        "tr": "Gök Vadi"
+      }
+    },
+    "solar_empire": {
+      "source": "日冕帝国",
+      "translations": {
+        "en": "Solar Empire",
+        "tr": "Güneş İmparatorluğu"
+      }
+    }
+  },
   "relational_rules": {
-    "0->1": { "tr_pronoun": "siz", "honorific": { "Elder": "Üstat Dede" }, "string_color": "blue_hierarchy" },
-    "1->0": { "tr_pronoun": "sen", "string_color": "yellow_kinship" },
-    "0->2": { "tr_pronoun": "siz", "string_color": "blue_hierarchy" },
-    "0->3": { "tr_pronoun": "sen", "string_color": "red_rival" }
+    "0->1": {
+      "type": "disciple_to_mentor",
+      "tr_pronoun": "siz",
+      "string_color": "blue_hierarchy",
+      "honorific": {
+        "Elder": "Üstat Dede"
+      }
+    },
+    "1->0": {
+      "type": "mentor_to_disciple",
+      "tr_pronoun": "sen",
+      "string_color": "yellow_kinship"
+    },
+    "0->2": {
+      "type": "disciple_to_mentor",
+      "tr_pronoun": "siz",
+      "string_color": "blue_hierarchy"
+    },
+    "0->3": {
+      "type": "rival_adversary",
+      "tr_pronoun": "sen",
+      "string_color": "red_rival"
+    },
+    "4->1": {
+      "type": "distant_stranger",
+      "string_color": "gray_neutral"
+    }
   },
   "glossary": {
-    "灵核": { "en": "Spirit Core", "tr": "Ruh Çekirdeği" }
+    "灵核": {
+      "en": "Spirit Core",
+      "tr": "Ruh Çekirdeği"
+    }
   }
 }

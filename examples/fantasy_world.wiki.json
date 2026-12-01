@@ -1,5 +1,5 @@
 {
-  "$schema": "https://tunahanbasri.github.io/GroundWiki/v1/wiki.schema.json",
+  "$schema": "../schemas/v1/wiki.schema.json",
   "meta_5w1h": {
     "title": "Chronicles of the Star Realm",
     "source_lang": "zh",
